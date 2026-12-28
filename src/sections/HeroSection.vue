@@ -62,7 +62,7 @@ onBeforeUnmount(() => io.disconnect())
     <h1 ref="name" class="hero__name"><Word title="nika mu" /></h1>
     <div class="hero__foot">
       <p>Clothing from Baku, sent worldwide.</p>
-      <a class="link" href="#drape" @click.prevent="scrollToId('drape')">See the pieces</a>
+      <a class="button" href="#drape" @click.prevent="scrollToId('drape')">See the pieces</a>
       <button type="button" class="hero__pause" @click="paused = !paused">{{ paused ? 'Play film' : 'Pause film' }}</button>
     </div>
   </section>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
-import { easeInOut, FILM_END, FPS, INK, lockup, PLASTER, PRESS, SITE_SPEED } from '../film/mark'
+import { easeInOut, FILM_END, FPS, INK, lockup, GROUND, PRESS, SITE_SPEED } from '../film/mark'
 import LogoFilm from './LogoFilm.vue'
 import Mark from './Mark.vue'
 import Word from './Word.vue'
@@ -94,8 +94,8 @@ function open() {
     word.value!.animate(
       [
         { transform: `translate(${dx}px, ${dy}px) scale(${(1352 * s) / goal.width})`, color: INK },
-        { color: '#f0efea', offset: 0.55 },
-        { transform: 'translate(0, 0) scale(1)', color: '#f0efea' },
+        { color: '#f4f6f7', offset: 0.55 },
+        { transform: 'translate(0, 0) scale(1)', color: '#f4f6f7' },
       ],
       { duration: GROW_MS, delay: GROW_AT, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'both' },
     )
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
     <!-- What the film leaves behind, in parts that can move. -->
     <div v-show="leaving" class="intro__parts">
       <svg ref="plate" :width="W" :height="H">
-        <path :d="ovalPath(cx, cy, A + s, B + s, KX, KY)" :fill="PLASTER" />
+        <path :d="ovalPath(cx, cy, A + s, B + s, KX, KY)" :fill="GROUND" />
         <g :transform="`translate(${PRESS.x * s} ${PRESS.y * s}) ${place}`" fill="#fff" opacity="0.75"><Mark part="monogram" /></g>
         <g :transform="place" :fill="INK"><Mark part="monogram" /></g>
       </svg>

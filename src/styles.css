@@ -1,17 +1,17 @@
 /* ==========================================================================
    nika mu
-   The plaster and indigo of the house's own logo, and one shape: its oval.
+   Light greys, an open sky blue, and one shape: the oval of the logo.
    Imbue, a condensed Didone (as on the house's "New Collection" cover), for names;
    Anek Latin, set wide like the logotype, for everything that is read.
    ========================================================================== */
 
 :root {
-  --plaster: #cbcac3; /* the embossed card */
-  --paper: #e6e5df;
-  --indigo: #25235a; /* the flat logo */
-  --night: #121126;
-  --ivory: #f0efea;
-  --mist: #a9b9c4; /* the blue of the jacquard */
+  --sky: #a9cfec;
+  --pale: #d3e6f4; /* the same sky, thinner */
+  --fog: #eceef0;
+  --grey: #d3d7db;
+  --ink: #1f2731;
+  --white: #f4f6f7;
 
   --serif: 'Imbue Variable', 'Bodoni 72 Smallcaps', Didot, serif;
   --sans: 'Anek Latin Variable', 'Avenir Next', 'Segoe UI', sans-serif;
@@ -20,36 +20,29 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --gutter: clamp(18px, 4vw, 60px);
+  --gutter: max(clamp(18px, 4vw, 60px), env(safe-area-inset-left), env(safe-area-inset-right));
   --gap: clamp(16px, 2vw, 32px);
-  --header: 68px;
+  --header: calc(60px + env(safe-area-inset-top));
 }
 
-/* Every ground names its own text and lines; the page is dyed as sections pass. */
+/* Light throughout: greys and open sky. The page takes the ground of the section passing. */
+html {
+  --ground: var(--fog);
+  --fg: var(--ink);
+  --fg-2: #46515d;
+  --line: rgb(31 39 49 / 0.32);
+}
 html[data-ground='film'],
-html[data-ground='night'] {
-  --ground: var(--night);
-  --fg: var(--ivory);
-  --fg-2: #b9b8c9;
-  --line: rgb(240 239 234 / 0.28);
+html[data-ground='sky'] {
+  --ground: var(--sky);
+  --fg-2: #33414f;
+  --line: rgb(31 39 49 / 0.45);
 }
-html[data-ground='plaster'] {
-  --ground: var(--plaster);
-  --fg: var(--indigo);
-  --fg-2: #3f3d68;
-  --line: rgb(37 35 90 / 0.35);
+html[data-ground='pale'] {
+  --ground: var(--pale);
 }
-html[data-ground='paper'] {
-  --ground: var(--paper);
-  --fg: var(--indigo);
-  --fg-2: #4a4872;
-  --line: rgb(37 35 90 / 0.4);
-}
-html[data-ground='indigo'] {
-  --ground: var(--indigo);
-  --fg: var(--ivory);
-  --fg-2: #c5c4da;
-  --line: rgb(240 239 234 / 0.3);
+html[data-ground='grey'] {
+  --ground: var(--grey);
 }
 
 *,
@@ -117,8 +110,8 @@ ul {
   list-style: none;
 }
 ::selection {
-  background: var(--mist);
-  color: var(--night);
+  background: var(--sky);
+  color: var(--ink);
 }
 :focus-visible {
   outline: 2px solid currentColor;
@@ -142,8 +135,8 @@ textarea {
   top: 10px;
   z-index: 90;
   padding: 10px 18px;
-  background: var(--ivory);
-  color: var(--indigo);
+  background: var(--white);
+  color: var(--ink);
   transform: translateY(-200%);
 }
 .skip-link:focus {
@@ -257,12 +250,12 @@ textarea {
   max-width: none;
 }
 .intro__paper {
-  background: var(--plaster);
+  background: var(--sky);
 }
 .intro__parts > .intro__word {
   inset: auto;
   transform-origin: 0 0;
-  color: var(--indigo);
+  color: var(--ink);
 }
 html:not([data-phase='open']) .hero__name {
   visibility: hidden;
@@ -283,7 +276,7 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   inset: 0 0 auto;
   z-index: 70;
   height: var(--header);
-  padding: 0 var(--gutter);
+  padding: env(safe-area-inset-top) var(--gutter) 0;
   display: flex;
   align-items: center;
   gap: clamp(18px, 2.4vw, 38px);
@@ -292,10 +285,13 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   transition-duration: 420ms, 500ms, 500ms, 500ms;
   transition-timing-function: var(--ease-drawer), ease, ease, ease;
 }
-.header[data-top='true'],
+.header[data-top='true'] {
+  background-color: transparent;
+  color: var(--white);
+}
 .header[data-menu='true'] {
   background-color: transparent;
-  color: var(--ivory);
+  color: var(--ink);
 }
 .header[data-hidden='true'] {
   transform: translateY(-100%);
@@ -341,9 +337,9 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(var(--header) + 28px) var(--gutter) 28px;
-  background: var(--indigo);
-  color: var(--ivory);
+  padding: calc(var(--header) + 20px) var(--gutter) calc(20px + env(safe-area-inset-bottom));
+  background: var(--sky);
+  color: var(--ink);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   transition:
@@ -361,7 +357,7 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   display: grid;
 }
 .menu nav a {
-  font: 360 clamp(3rem, 15vw, 5rem) / 1.12 var(--serif);
+  font: 360 clamp(2.4rem, min(17vw, 11.5svh), 6.5rem) / 1.08 var(--serif);
   letter-spacing: -0.02em;
   text-decoration: none;
   opacity: 0;
@@ -390,10 +386,9 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
 .hero {
   position: relative;
   height: 100svh;
-  min-height: 540px;
   overflow: hidden;
-  color: var(--ivory);
-  background: var(--night);
+  color: var(--white);
+  background: var(--ink);
 }
 .hero__film {
   position: absolute;
@@ -409,13 +404,14 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(18 17 38 / 0.34);
+  background: rgb(24 30 38 / 0.3);
 }
 .hero__name {
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
-  bottom: calc(clamp(20px, 3.4svh, 36px) + 62px);
+  bottom: calc(clamp(18px, 3svh, 32px) + 68px);
+  max-width: calc((100svh - 170px) * 5.16);
 }
 .hero__foot {
   position: absolute;
@@ -432,6 +428,12 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
 .hero__foot p {
   margin-right: auto;
 }
+/* The one thing to press on the film, in the colour of the house. */
+.hero__foot .button {
+  background: var(--sky);
+  color: var(--ink);
+  padding: 15px 28px 13px;
+}
 .hero__pause {
   padding: 10px 0;
   font-weight: 500;
@@ -444,11 +446,11 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
   align-items: center;
-  padding: clamp(110px, 22vh, 240px) var(--gutter);
+  padding: clamp(76px, min(17vh, 12vw), 190px) var(--gutter);
 }
 .house__text {
   grid-column: 1 / 8;
-  font: 380 clamp(2.1rem, 4.3vw, 4.6rem) / 1.04 var(--serif);
+  font: 380 clamp(2.1rem, 4.9vw, 6rem) / 1 var(--serif);
   letter-spacing: -0.015em;
 }
 .plaque {
@@ -532,7 +534,7 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
 /* ---------- Pieces ---------- */
 
 .pieces {
-  padding: clamp(100px, 18vh, 200px) var(--gutter) clamp(110px, 22vh, 240px);
+  padding: clamp(76px, min(16vh, 11vw), 170px) var(--gutter);
 }
 .pieces__head {
   display: flex;
@@ -549,14 +551,14 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  row-gap: clamp(90px, 18vh, 200px);
+  row-gap: clamp(76px, min(15vh, 10vw), 160px);
 }
 .piece--petal-coat {
   grid-column: 1 / 8;
 }
 .piece--silver-wrap {
   grid-column: 9 / -1;
-  margin-top: 38vh;
+  margin-top: min(38vh, 26vw);
 }
 .piece--night-bloom-coat {
   grid-column: 3 / 12;
@@ -601,15 +603,15 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   overflow: hidden;
   border-radius: 400px;
   /* The rim takes the ground's colour, so the glass reads as cut into the page. */
-  border: 5px solid var(--ground);
+  border: 4px solid var(--ground);
   background: var(--ground);
   pointer-events: none;
   transition: border-color 700ms var(--ease-in-out);
 }
 .glass img {
   position: absolute;
-  left: -5px;
-  top: -5px;
+  left: -4px;
+  top: -4px;
   max-width: none;
   height: auto;
 }
@@ -637,6 +639,9 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   gap: clamp(18px, 3.4vw, 60px);
   padding: 0 var(--gutter);
   width: max-content;
+}
+.strip__frames {
+  display: contents;
 }
 .strip__intro {
   width: clamp(280px, 36vw, 620px);
@@ -676,7 +681,7 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  padding: clamp(110px, 20vh, 220px) var(--gutter);
+  padding: clamp(76px, min(16vh, 11vw), 170px) var(--gutter);
 }
 .order__head {
   grid-column: 1 / 7;
@@ -790,14 +795,14 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
     border-color: var(--fg);
   }
   .button:hover {
-    background: var(--night);
+    background: #3a4756;
   }
 }
 
 /* ---------- The Instagram board ---------- */
 
 .board {
-  padding: clamp(90px, 16vh, 180px) var(--gutter) 28px;
+  padding: clamp(76px, min(14vh, 11vw), 150px) var(--gutter) calc(24px + env(safe-area-inset-bottom));
 }
 .board__link {
   display: block;
@@ -805,9 +810,9 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
 }
 .board__handle {
   display: block;
-  font: 340 clamp(4rem, 17.6vw, 20rem) / 0.86 var(--serif);
+  font: 340 29.5vw / 0.8 var(--serif);
   letter-spacing: -0.035em;
-  margin-bottom: 0.24em;
+  margin: 0 0 0.24em -0.02em;
   white-space: nowrap;
 }
 .board__grid {
@@ -828,7 +833,7 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   }
 }
 .board .word {
-  margin: clamp(90px, 18vh, 200px) 0 clamp(28px, 5vh, 56px);
+  margin: clamp(72px, 14vh, 150px) 0 clamp(24px, 4vh, 48px);
 }
 .word__pen {
   fill: none;
@@ -847,15 +852,18 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 28px;
+  align-items: center;
+  gap: 0 28px;
   color: var(--fg-2);
 }
+.board__foot a {
+  padding: 11px 0;
+}
 
-/* ---------- Smaller screens ---------- */
+/* ---------- Tablets and phones ---------- */
 
 @media (max-width: 899px) {
-  .header__nav,
-  .header__write {
+  .header__nav {
     display: none;
   }
   .header__menu {
@@ -863,151 +871,253 @@ html[data-phase='opening'] :is(.header, .hero__foot > *) {
     min-width: 48px;
     text-align: right;
   }
-  .hero__name {
-    bottom: calc(clamp(20px, 3.4svh, 36px) + 88px);
-  }
-  .hero__foot {
-    flex-wrap: wrap;
-    gap: 0 26px;
-  }
-  .hero__foot p {
-    flex-basis: 100%;
-  }
-  .hero__pause {
-    margin-left: auto;
-  }
+}
 
-  .house {
-    row-gap: 72px;
-  }
-  .house__text {
+@media (min-width: 641px) and (max-width: 899px) {
+  .piece--night-bloom-coat {
     grid-column: 1 / -1;
   }
-  .plaque {
-    grid-column: 4 / -1;
+  .piece--night-bloom-coat .glass-box {
+    grid-column: span 7;
   }
+  .piece--night-bloom-coat .piece__text {
+    grid-column: 8 / -1;
+    padding-left: 12px;
+  }
+}
 
+/* The strip as something to swipe: title above, frames from edge to edge below. */
+.jacquard:has([data-pinned='false']) {
+  padding: clamp(72px, min(14vh, 11vw), 140px) 0 clamp(72px, min(12vh, 10vw), 130px);
+}
+.strip[data-pinned='false'] {
+  & .strip__track {
+    display: block;
+    width: auto;
+    padding: 0;
+  }
+  & .strip__intro {
+    width: auto;
+    padding: 0 var(--gutter);
+    margin-bottom: 36px;
+  }
+  & .strip__frames {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 3vw, 28px);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  & .strip__frames::-webkit-scrollbar {
+    display: none;
+  }
+  & .still {
+    flex: none;
+    width: min(76vw, 70svh * 0.5896);
+    scroll-snap-align: center;
+  }
+  & .still:nth-of-type(even) {
+    width: min(64vw, 56svh * 0.6983);
+  }
+}
+
+/* Held upright: the gown opens to the whole screen, its name across the skirt. */
+@media (max-width: 899px) and (max-aspect-ratio: 999/1000) {
   .drape__run {
-    height: 220vh;
+    height: 200svh;
   }
   .drape__stage {
-    height: 100svh;
-    grid-template-columns: auto auto;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    justify-content: space-between;
-    padding: calc(var(--header) - 4px) var(--gutter) 14px;
+    display: block;
+    height: 100lvh;
+  }
+  .drape__window {
+    position: absolute;
+    inset: 0;
+  }
+  .drape__window > div {
+    height: 100%;
   }
   .drape__name {
-    font-size: clamp(3.2rem, 17vw, 8rem);
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(100lvh - 100svh + 34px);
+    display: grid;
+    font-size: min(31vw, 17svh);
+    line-height: 0.88;
   }
   .drape__name span,
   .drape__name span:first-child,
   .drape__name span:last-child {
-    grid-row: 1;
-    grid-column: auto;
-    justify-self: auto;
-    padding: 0 0 0.12em;
+    grid-area: auto;
+    padding: 0 0 0.08em;
   }
-  .drape__window {
-    grid-area: 2 / 1 / 3 / 3;
+  .drape__name span:first-child {
+    justify-self: start;
   }
-  .drape__text {
-    grid-area: 3 / 1 / 4 / 3;
-    padding: 14px 0 0;
-    max-width: none;
+  .drape__name span:last-child {
+    justify-self: end;
   }
-  .drape__text p {
-    margin-bottom: 0;
+  .drape__after {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px;
+    align-items: center;
+    padding: 44px var(--gutter) clamp(72px, min(12vh, 10vw), 130px);
   }
-  .drape__detail {
-    display: none;
-  }
-
-  .pieces__list {
-    row-gap: 96px;
-  }
-  .piece--petal-coat {
-    grid-column: 1 / 13;
-    margin-left: calc(var(--gutter) * -1);
-  }
-  .piece--petal-coat .piece__text {
-    margin-left: var(--gutter);
-  }
-  .piece--silver-wrap {
-    grid-column: 3 / 13;
-    margin: 0 calc(var(--gutter) * -1) 0 0;
-  }
-  .piece--silver-wrap .piece__text {
-    margin-right: var(--gutter);
-  }
-  .piece--night-bloom-coat {
-    grid-column: 1 / 13;
-    margin-right: 13%;
-    display: block;
-  }
-  .piece--night-bloom-coat .piece__text {
+  .drape__after .drape__text {
     padding: 0;
   }
-  .glass {
-    width: 31%;
+  .drape__after .drape__detail {
+    margin: 0;
+    width: 27vw;
   }
-  /* Hanging over the screen's edge would be cut off; sit just inside it. */
-  .piece--petal-coat .glass-box {
-    margin-right: 13%;
+}
+
+/* A phone on its side: little height, so names move up and nothing is taller than the screen. */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .drape__name {
+    font-size: min(9.6vw, 25vh);
+  }
+  .drape__name span {
+    align-self: start;
+    margin-top: 15vh;
+  }
+  .drape__text {
+    padding-bottom: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .drape__detail {
+    margin-bottom: 18px;
+  }
+  .hero__name {
+    bottom: 84px;
+    max-width: calc((100svh - 200px) * 5.16);
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .title,
+  .order .title,
+  .strip__intro .title {
+    font-size: 33vw;
+    line-height: 0.76;
+    margin-left: -0.02em;
+  }
+  .order .title {
+    font-size: 30vw;
+    margin-bottom: 0.36em;
+  }
+  .strip__intro .title {
+    margin-bottom: 0.18em;
+  }
+  .link {
+    padding-block: 12px;
+    background-position: 100% calc(100% - 11px);
   }
 
-  .jacquard {
-    padding: 24px 0 90px;
+  .hero__name {
+    bottom: calc(18px + 124px + env(safe-area-inset-bottom));
   }
-  .strip__track {
-    width: auto;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
+  .hero__foot {
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    gap: 14px 20px;
   }
-  .strip__track::-webkit-scrollbar {
-    display: none;
+  .hero__foot p {
+    flex-basis: 100%;
+    font-size: 1.125rem;
   }
-  .strip__intro,
-  .still {
-    flex: none;
-    scroll-snap-align: start;
+  .hero__pause {
+    margin-left: auto;
+    padding: 14px 0;
   }
-  .strip__intro {
-    width: 76vw;
+
+  .house {
+    padding: 76px var(--gutter) 84px;
+    row-gap: 52px;
   }
-  .still {
-    width: 68vw;
+  .house__text {
+    grid-column: 1 / -1;
+    font-size: 11.2vw;
+    line-height: 0.98;
   }
-  .still:nth-of-type(even) {
-    width: 54vw;
+  .plaque {
+    grid-column: 3 / -1;
+  }
+
+  .pieces {
+    padding: 76px var(--gutter) 24px;
+  }
+  .pieces__head {
+    margin-bottom: 32px;
+  }
+  .pieces__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 76px;
+  }
+  .pieces__list .piece {
+    grid-column: 1;
+    display: block;
+    margin: 0;
+  }
+  /* Edge to edge, except the blouse, which stands aside for its glass. */
+  .piece .glass-box {
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .piece--silver-wrap .glass-box {
+    margin-left: 14vw;
+  }
+  .glass {
+    width: 34vw;
+  }
+  .piece .piece__text,
+  .piece--night-bloom-coat .piece__text {
+    margin-top: 22px;
+    padding: 0;
+  }
+  .piece__name {
+    font-size: 16.5vw;
+    line-height: 0.84;
+    margin-bottom: 16px;
   }
 
   .order {
-    row-gap: 56px;
+    padding: 76px var(--gutter) 84px;
+    row-gap: 40px;
   }
   .order__head,
   .form {
     grid-column: 1 / -1;
   }
-  .button {
+  .form {
+    gap: 28px;
+    padding: 0;
+  }
+  .choices div {
+    gap: 8px;
+  }
+  .choice span {
+    padding: 12px 17px 11px;
+  }
+  .form .button {
     width: 100%;
     text-align: center;
   }
+
   .board__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-inline: calc(var(--gutter) * -1);
   }
-}
-
-/* A strip without scroll-driven motion, on any width. */
-.strip[data-pinned='false'] .strip__track {
-  width: auto;
-  overflow-x: auto;
-  padding-block: 40px;
-}
-.strip[data-pinned='false'] :is(.strip__intro, .still) {
-  flex: none;
 }
 
 /* ---------- Reduced motion: nothing travels, things only appear ---------- */

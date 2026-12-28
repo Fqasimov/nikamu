@@ -82,7 +82,7 @@ const MONO = 'translate(608 292) scale(0.25)'
 const paths = (list) => list.map((d) => `<path d="${d}"/>`).join('')
 const mono = `<g transform="${MONO}">${paths([STEM, ARCH])}${CLOVER.map((t) => `<path transform="${t}" d="${PETAL}"/>`).join('')}</g>`
 const oval = paths([...HALVES.map(([o]) => o), ...DOTS])
-const svg = (box, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="#25235a">${body}</svg>`
+const svg = (box, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="#1f2731">${body}</svg>`
 const stroke = ([d, line]) => `{ d: '${d}', pen: '${line}' }`
 
 await writeFile(new URL('public/logo.svg', root), svg('37 30 1392 1109', oval + mono + paths(GLYPHS.flat().map(([o]) => o))))

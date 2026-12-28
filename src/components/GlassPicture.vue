@@ -23,11 +23,14 @@ const rest = { x: at[0], y: at[1], u: on[0], v: on[1] }
 let now = { ...rest }
 let goal = { ...rest }
 let [w, h, gw, gh] = [0, 0, 0, 0]
+/** How far the glass may go before it leaves the screen, across the box in pixels. */
+let [min, max] = [0, 0]
 let raf = 0
 
 function draw() {
   if (!glass.value || !img.value) return
-  glass.value.style.transform = `translate3d(${now.x * w - gw / 2}px, ${now.y * h - gh / 2}px, 0)`
+  const x = Math.min(max, Math.max(min, now.x * w))
+  glass.value.style.transform = `translate3d(${x - gw / 2}px, ${now.y * h - gh / 2}px, 0)`
   img.value.style.transform = `translate3d(${gw / 2 - now.u * w * ZOOM}px, ${gh / 2 - now.v * h * ZOOM}px, 0)`
 }
 
@@ -66,6 +69,9 @@ onMounted(() => {
   ro = new ResizeObserver(() => {
     ;[w, h] = [box.value!.clientWidth, box.value!.clientHeight]
     ;[gw, gh] = [glass.value!.offsetWidth, glass.value!.offsetHeight]
+    const { left } = box.value!.getBoundingClientRect()
+    min = gw / 2 + 12 - left
+    max = document.documentElement.clientWidth - left - gw / 2 - 12
     img.value!.style.width = `${w * ZOOM}px`
     draw()
   })

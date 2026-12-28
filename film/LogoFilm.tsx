@@ -1,6 +1,6 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion'
 import { CLOVER, DOTS, GLYPHS, HALVES, MONO_ARCH, MONO_STEM, MONO_TRANSFORM, PETAL } from '../src/brand/logo-paths'
-import { ARCH_PEN, CURL_PEN, INK, lockup, markAt, PLASTER, PRESS } from '../src/film/mark'
+import { ARCH_PEN, CURL_PEN, INK, lockup, markAt, GROUND, PRESS } from '../src/film/mark'
 
 const pen = (p: number, back = false) => ({
   pathLength: 1,
@@ -29,7 +29,7 @@ export const LogoFilm = () => {
   const m = markAt(useCurrentFrame())
   const { s, x, y } = lockup(width, height)
   return (
-    <AbsoluteFill style={{ background: PLASTER }}>
+    <AbsoluteFill style={{ background: GROUND }}>
       <svg width={width} height={height}>
         <g transform={`translate(${x} ${y}) scale(${s})`}>
           {m.press > 0 && (

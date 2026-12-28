@@ -30,7 +30,7 @@ useScroll(plaque, travel.across, (p) => {
 </script>
 
 <template>
-  <section class="house" data-ground="plaster" aria-label="The house">
+  <section class="house" data-ground="fog" aria-label="The house">
     <p ref="text" class="house__text">
       <span class="sr-only">{{ TEXT }}</span>
       <span aria-hidden="true"><template v-for="(w, i) in words" :key="i"><span ref="lit">{{ w }}</span>{{ ' ' }}</template></span>

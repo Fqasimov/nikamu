@@ -7,7 +7,7 @@ import { travel, useMedia, useReducedMotion, useScroll } from '../lib/view'
 
 /**
  * The set from the film, frame by frame: a strip that runs sideways as the page scrolls.
- * On phones, and with reduced motion, it is an ordinary strip to swipe.
+ * On phones, and with reduced motion, the title stands above an ordinary strip to swipe.
  */
 const run = useTemplateRef<HTMLElement>('run')
 const strip = useTemplateRef('strip')
@@ -34,19 +34,21 @@ onBeforeUnmount(() => ro.disconnect())
 </script>
 
 <template>
-  <section id="jacquard" class="jacquard" data-ground="night" aria-labelledby="jacquard-title">
+  <section id="jacquard" class="jacquard" data-ground="pale" aria-labelledby="jacquard-title">
     <div ref="run" class="strip" :data-pinned="pinned" :style="pinned ? { height: `calc(100vh + ${distance}px)` } : undefined">
       <div class="strip__stage">
-        <div ref="strip" class="strip__track" :tabindex="pinned ? undefined : 0" :role="pinned ? undefined : 'region'" :aria-label="pinned ? undefined : 'Frames of the Jacquard Set, scroll sideways'">
+        <div ref="strip" class="strip__track">
           <div class="strip__intro">
             <h2 id="jacquard-title" class="title">Jacquard<br />Set</h2>
             <p>The jacket and trousers from the film, one frame at a time.</p>
             <a class="link" :href="askAbout(JACQUARD)" target="_blank" rel="noreferrer">Ask about this set</a>
           </div>
+          <div class="strip__frames" :tabindex="pinned ? undefined : 0" :role="pinned ? undefined : 'region'" :aria-label="pinned ? undefined : 'Frames of the Jacquard Set, scroll sideways'">
           <figure v-for="s in STILLS" :key="s.photo.name" class="still">
-            <Picture :photo="s.photo" :alt="s.alt" sizes="(min-width: 900px) 40vh, 74vw" />
+            <Picture :photo="s.photo" :alt="s.alt" sizes="(min-width: 900px) 40vh, 80vw" />
             <figcaption>{{ s.line }}</figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </div>

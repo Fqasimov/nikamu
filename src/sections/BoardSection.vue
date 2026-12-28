@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer id="instagram" class="board" data-ground="night">
+  <footer id="instagram" class="board" data-ground="sky">
     <a class="board__link" :href="instagramUrl" target="_blank" rel="noreferrer" :aria-label="`@${INSTAGRAM} on Instagram`">
       <span class="board__handle">@{{ INSTAGRAM }}</span>
       <span class="board__grid">

@@ -9,7 +9,7 @@ const mouse = useMedia('(hover: hover) and (pointer: fine)')
 </script>
 
 <template>
-  <section id="pieces" class="pieces" data-ground="plaster" aria-labelledby="pieces-title">
+  <section id="pieces" class="pieces" data-ground="grey" aria-labelledby="pieces-title">
     <header class="pieces__head">
       <SectionTitle id="pieces-title" :lines="['Come', 'closer']" />
       <p>{{ mouse ? 'Move over a photograph to see the cloth.' : 'Tap a photograph to see the cloth.' }}</p>

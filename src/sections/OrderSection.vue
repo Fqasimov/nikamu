@@ -37,7 +37,7 @@ function guard(e: Event) {
 </script>
 
 <template>
-  <section id="order" class="order" data-ground="paper" aria-labelledby="order-title">
+  <section id="order" class="order" data-ground="fog" aria-labelledby="order-title">
     <div class="order__head">
       <SectionTitle id="order-title" :lines="['Order by', 'message']" />
       <p>Tell us what you liked and where you are. The message opens in WhatsApp, already written, and we answer you there.</p>

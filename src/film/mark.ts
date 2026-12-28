@@ -9,8 +9,8 @@
 import { CLOVER, GLYPHS } from '../brand/logo-paths'
 
 export const FPS = 60
-export const INK = '#25235a'
-export const PLASTER = '#cbcac3'
+export const INK = '#1f2731'
+export const GROUND = '#a9cfec'
 
 const T = {
   dots: [4, 26],
@@ -81,6 +81,6 @@ export const PRESS = { x: 3.4, y: 4.6 }
 
 /** Where the logo sits on a screen of W by H, in logo units per pixel and offset. */
 export function lockup(W: number, H: number) {
-  const s = Math.min((W * 0.62) / 1352, (H * 0.46) / 1069, 0.44 * (Math.min(W, H) / 900 + 0.35))
+  const s = Math.min((W * 0.7) / 1352, (H * 0.46) / 1069, 0.44 * (Math.min(W, H) / 900 + 0.35))
   return { s, x: W / 2 - 730 * s, y: H / 2 - 584 * s }
 }

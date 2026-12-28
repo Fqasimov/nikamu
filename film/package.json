@@ -1,0 +1,16 @@
+{
+  "name": "nika-mu-logo-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio index.ts",
+    "render": "remotion render index.ts logo-16x9 ../media/nikamu-logo-16x9.mp4 && remotion render index.ts logo-9x16 ../media/nikamu-logo-9x16.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.536",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.536"
+  }
+}

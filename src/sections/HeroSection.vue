@@ -2,27 +2,27 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import Word from '../components/Word.vue'
 import { scrollToId } from '../lib/scroll'
-import { travel, useMedia, useReducedMotion, useScroll } from '../lib/view'
+import { travel, useReducedMotion, useScroll } from '../lib/view'
 
 /**
- * The house's film, full screen: one frame on a phone, three side by side on a wide screen
- * (the same reel, each panel a third further on). It starts the moment the opening lets go.
+ * Three upright fields: indigo, the house's film, grey. The name crosses all three and
+ * changes colour over the grey. On a phone the film stands between two bands of indigo.
+ * The film starts the moment the opening lets go.
  */
 const props = defineProps<{ playing: boolean }>()
 
 const root = useTemplateRef<HTMLElement>('root')
-const film = useTemplateRef('film')
-const name = useTemplateRef('name')
 const video = useTemplateRef('video')
-const tall = useMedia('(max-aspect-ratio: 1/1)')
+const names = new Set<HTMLElement>()
+const keep = (el: unknown) => void (el && names.add(el as HTMLElement))
 const reduce = useReducedMotion()
 const paused = ref(reduce.value)
 const onScreen = ref(true)
 
 useScroll(root, travel.leave, (p) => {
   if (reduce.value) return
-  film.value!.style.transform = `translate3d(0, ${p * 16}%, 0)`
-  name.value!.style.transform = `translate3d(0, ${p * -45}%, 0)`
+  names.forEach((n) => (n.style.transform = `translate3d(0, ${p * -90}%, 0)`))
+  video.value!.style.transform = `translate3d(0, ${p * 12}%, 0)`
 })
 
 // Runs while it is wanted and on screen, and rests otherwise.
@@ -32,7 +32,7 @@ function sync() {
   if (props.playing && !paused.value && onScreen.value) v.play().catch(() => {})
   else v.pause()
 }
-watch([() => props.playing, paused, onScreen, tall], sync, { flush: 'post' })
+watch([() => props.playing, paused, onScreen], sync, { flush: 'post' })
 
 let io: IntersectionObserver
 onMounted(() => {
@@ -46,12 +46,12 @@ onBeforeUnmount(() => io.disconnect())
 </script>
 
 <template>
-  <section id="top" ref="root" class="hero" data-ground="film" aria-label="nika mu">
-    <div ref="film" class="hero__film">
+  <section id="top" ref="root" class="hero" aria-label="nika mu">
+    <div class="hero__film">
       <video
         ref="video"
-        :src="tall ? 'film/film-tall.mp4' : 'film/film-wide.mp4'"
-        :poster="tall ? 'film/poster-tall.webp' : 'film/poster-wide.webp'"
+        :src="'film/film-tall.mp4'"
+        :poster="'film/poster-tall.webp'"
         muted
         loop
         playsinline
@@ -59,10 +59,12 @@ onBeforeUnmount(() => io.disconnect())
         aria-label="A woman in a pale blue jacquard jacket and wide silver trousers, in front of old wooden doors"
       />
     </div>
-    <h1 ref="name" class="hero__name"><Word title="nika mu" /></h1>
-    <div class="hero__foot">
-      <p>Clothing from Baku, sent worldwide.</p>
-      <a class="button" href="#drape" @click.prevent="scrollToId('drape')">See the pieces</a>
+    <div class="hero__grey" />
+    <h1 class="hero__name"><span :ref="keep"><Word title="nika mu" /></span></h1>
+    <div class="hero__name hero__name--grey" aria-hidden="true"><span :ref="keep"><Word /></span></div>
+    <p class="hero__line">Clothing from Baku, <br />sent worldwide.</p>
+    <div class="hero__act">
+      <a class="button" href="#collection" @click.prevent="scrollToId('collection')">See the collection</a>
       <button type="button" class="hero__pause" @click="paused = !paused">{{ paused ? 'Play film' : 'Pause film' }}</button>
     </div>
   </section>

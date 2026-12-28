@@ -1,5 +1,6 @@
-import '@fontsource-variable/anek-latin/wdth.css'
-import '@fontsource-variable/imbue/standard.css'
+import '@fontsource-variable/bodoni-moda/opsz-italic.css'
+import '@fontsource-variable/mona-sans/wdth.css'
+
 import { createApp } from 'vue'
 import App from './App.vue'
 import './styles.css'

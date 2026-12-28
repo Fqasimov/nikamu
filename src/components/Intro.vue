@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
-import { easeInOut, FILM_END, FPS, INK, lockup, GROUND, PRESS, SITE_SPEED } from '../film/mark'
+import { EDGE, easeInOut, FILM_END, FPS, INK, lockup, GROUND, PRESS, SITE_SPEED } from '../film/mark'
 import LogoFilm from './LogoFilm.vue'
 import Mark from './Mark.vue'
 import Word from './Word.vue'
 
 /**
- * The opening. The logo film plays on paper; then the paper inside the oval clears and the
+ * The opening. The logo film plays on indigo; then the ground inside the oval clears and the
  * house's film is already running behind it. The oval grows until it is the whole screen,
  * while the name travels down to become the title of the page.
  * Any click, key, wheel or touch goes straight to the opening.
@@ -32,6 +32,9 @@ const paper = useTemplateRef('paper')
 const plate = useTemplateRef('plate')
 const oval = useTemplateRef('oval')
 const word = useTemplateRef('word')
+const wordOnGrey = useTemplateRef('wordOnGrey')
+const inkClip = useTemplateRef('inkClip')
+const greyClip = useTemplateRef('greyClip')
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
@@ -86,19 +89,20 @@ function open() {
   plate.value!.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CLEAR_MS, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' })
 
   // The name goes to where the page keeps it: the same drawing, so the hand-over cannot be seen.
+  // Over the grey field it is indigo, as on the page: a second copy, let in as the oval grows.
   const goal = document.querySelector('.hero__name .word')?.getBoundingClientRect()
   if (goal) {
     const dx = x + 57 * s - goal.left
     const dy = y + 857 * s - goal.top
-    word.value!.style.cssText = `left:${goal.left}px;top:${goal.top}px;width:${goal.width}px`
-    word.value!.animate(
-      [
-        { transform: `translate(${dx}px, ${dy}px) scale(${(1352 * s) / goal.width})`, color: INK },
-        { color: '#f4f6f7', offset: 0.55 },
-        { transform: 'translate(0, 0) scale(1)', color: '#f4f6f7' },
-      ],
-      { duration: GROW_MS, delay: GROW_AT, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'both' },
-    )
+    const timing = { duration: GROW_MS, delay: GROW_AT, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'both' } as const
+    for (const el of [word.value!, wordOnGrey.value!]) {
+      el.style.cssText = `left:${goal.left}px;top:${goal.top}px;width:${goal.width}px`
+      el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${(1352 * s) / goal.width})` }, { transform: 'translate(0, 0) scale(1)' }], timing)
+    }
+    const grey = document.querySelector('.hero__grey')!.getBoundingClientRect()
+    const edge = grey.width ? grey.left : W
+    greyClip.value!.animate([{ clipPath: `inset(0 0 0 ${W}px)` }, { clipPath: `inset(0 0 0 ${edge}px)` }], timing)
+    inkClip.value!.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: `inset(0 ${W - edge}px 0 0)` }], timing)
   }
 
   let start = 0
@@ -144,13 +148,14 @@ onBeforeUnmount(() => {
     <div v-show="leaving" class="intro__parts">
       <svg ref="plate" :width="W" :height="H">
         <path :d="ovalPath(cx, cy, A + s, B + s, KX, KY)" :fill="GROUND" />
-        <g :transform="`translate(${PRESS.x * s} ${PRESS.y * s}) ${place}`" fill="#fff" opacity="0.75"><Mark part="monogram" /></g>
+        <g :transform="`translate(${PRESS.x * s} ${PRESS.y * s}) ${place}`" :fill="EDGE"><Mark part="monogram" /></g>
         <g :transform="place" :fill="INK"><Mark part="monogram" /></g>
       </svg>
       <svg ref="oval" :width="W" :height="H" :fill="INK" :style="{ transformOrigin: `${cx}px ${cy}px` }">
         <g :transform="place"><Mark part="oval" /></g>
       </svg>
-      <div ref="word" class="intro__word"><Word /></div>
+      <div ref="inkClip"><div ref="word" class="intro__word"><Word /></div></div>
+      <div ref="greyClip" class="intro__grey"><div ref="wordOnGrey" class="intro__word"><Word /></div></div>
     </div>
   </div>
 </template>

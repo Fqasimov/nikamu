@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { CLOVER, DOTS, GLYPHS, HALVES, MONO_ARCH, MONO_STEM, MONO_TRANSFORM, PETAL } from '../brand/logo-paths'
-import { ARCH_PEN, CURL_PEN, INK, lockup, markAt, PRESS } from '../film/mark'
+import { ARCH_PEN, CURL_PEN, EDGE, INK, lockup, markAt, PRESS } from '../film/mark'
 import Mark from './Mark.vue'
 
 /** One frame of the logo film (src/film/mark.ts), drawn at the size of the screen. */
@@ -24,7 +24,7 @@ const pen = (p: number, back = false) => ({
 <template>
   <svg :width="width" :height="height" aria-hidden="true">
     <g :transform="place">
-      <g v-if="m.press > 0" fill="#fff" :opacity="0.75 * m.press" :transform="`translate(${PRESS.x * m.press} ${PRESS.y * m.press})`">
+      <g v-if="m.press > 0" :fill="EDGE" :opacity="m.press" :transform="`translate(${PRESS.x * m.press} ${PRESS.y * m.press})`">
         <Mark />
       </g>
       <g :fill="INK">

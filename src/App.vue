@@ -3,14 +3,14 @@ import { onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
 import Intro from './components/Intro.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { startSmoothScroll } from './lib/scroll'
-import { watchGround, watchReveals } from './lib/view'
+import { watchReveals } from './lib/view'
 import BoardSection from './sections/BoardSection.vue'
-import DrapeSection from './sections/DrapeSection.vue'
+import CompareSection from './sections/CompareSection.vue'
+import CollectionSection from './sections/CollectionSection.vue'
 import HeroSection from './sections/HeroSection.vue'
 import HouseSection from './sections/HouseSection.vue'
-import JacquardSection from './sections/JacquardSection.vue'
 import OrderSection from './sections/OrderSection.vue'
-import PiecesSection from './sections/PiecesSection.vue'
+import WorldSection from './sections/WorldSection.vue'
 
 const KEY = 'nika-mu:intro-seen'
 
@@ -43,7 +43,6 @@ let stop = () => {}
 let rescue = 0
 onMounted(() => {
   stop = startSmoothScroll()
-  watchGround()
   watchReveals()
   // Whatever happens to the opening, the site opens: nobody is left in front of blank paper.
   if (phase.value !== 'open') rescue = window.setTimeout(done, 9000)
@@ -56,14 +55,14 @@ onBeforeUnmount(() => {
 
 <template>
   <Intro v-if="phase !== 'open'" @opening="phase = 'opening'" @done="done" />
-  <a class="skip-link" href="#pieces">Skip to the pieces</a>
+  <a class="skip-link" href="#collection">Skip to the collection</a>
   <SiteHeader />
   <main>
     <HeroSection :playing="phase !== 'intro'" />
     <HouseSection />
-    <DrapeSection />
-    <PiecesSection />
-    <JacquardSection />
+    <CollectionSection />
+    <CompareSection />
+    <WorldSection />
     <OrderSection />
   </main>
   <BoardSection />

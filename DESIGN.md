@@ -1,20 +1,25 @@
 # Design
 
-**One shape.** The oval of the logo is the window the film opens through, the way photographs
-appear, the magnifying glass, and the frame of the Champagne Drape.
+**Idea.** Calm and exact, with the photographs doing the work. Three upright fields open the page:
+indigo, the house's film, grey. The name crosses all three and changes colour over the grey.
 
-**Colour.** Light greys (fog `#eceef0`, grey `#d3d7db`) and an open sky blue (`#a9cfec`, thinner:
-`#d3e6f4`), with graphite `#1f2731` for text and logo. The page takes the colour of the section in
-the middle of the screen. Flat colours only.
+**Colour.** White, grey (`#eef0f4`, `#dcdfe8`, text `#54587b`) and indigo `#232150`. Sky blue
+`#a7cdf0` only in small things: the divider, the lines on the globe, the mark beside a chosen piece,
+the edge of the logo in the opening, a button under the pointer. Never a ground. Flat colours only.
 
-**Type.** Imbue for names, Anek Latin (slightly wide, like the logotype) for reading.
+**Type.** Mona Sans, wide (125%) and light like the logotype, in lower case for titles, and for
+reading. Bodoni Moda italic for the names of things and the one sentence about the house.
 
-**Motion.** Things arrive on `cubic-bezier(0.23, 1, 0.32, 1)` and move on
-`cubic-bezier(0.77, 0, 0.175, 1)`. Anything tied to the scroll follows it exactly. With reduced
-motion nothing travels: things appear, the film waits for Play, and the strip scrolls by hand.
+**Layout.** Twelve columns, square corners, photographs edge to edge with two-pixel seams.
+
+**From Saint Aslan.** The split ground and the name that changes colour across it, the italic piece
+names, the divider you can drag, the dotted globe. Everything else is nika mu's own.
+
+**Motion.** Photographs are unveiled from the foot upwards, title letters rise one after another.
+Arrivals use `cubic-bezier(0.23, 1, 0.32, 1)`, movement `cubic-bezier(0.77, 0, 0.175, 1)`. With
+reduced motion nothing travels and the film waits for Play.
+
+**Phones.** The film stands between two bands of indigo; the collection becomes one, two, one, one;
+the globe rises from the foot of its section; the button to reserve stays under the thumb.
 
 **Words.** Short and concrete. No prices, sizes or claims the house has not given.
-
-**Phones.** Designed for, not shrunk to: titles run the width of the screen, photographs go edge
-to edge, the gown opens to the whole screen, the jacquard is a strip to swipe. A phone on its side
-gets the wide layout with names moved up. Everything to tap is at least 44 pixels high.

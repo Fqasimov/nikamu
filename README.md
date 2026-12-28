@@ -20,7 +20,7 @@ npm start        # serve dist/ on http://localhost:3000 (PORT to change)
 | `src/film/mark.ts` | Timing of the logo animation, shared by the site and the videos |
 | `src/components/Intro.vue` | The opening: logo, oval window, film |
 | `src/sections/` | The page, one file a section |
-| `public/film/` | The hero film: `tall` for phones, `wide` (three panels) for the rest |
+| `public/film/` | The hero film and its first frame |
 | `media/` | Videos to post: the logo animation, and the film ending on the Instagram board |
 | `assets-src/` | Original pictures. `npm run images` resizes them into `public/` |
 | `scripts/draw-logo.mjs` | The logo as vectors (`npm run logo`) |

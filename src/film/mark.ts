@@ -3,14 +3,16 @@
  * it (components/LogoFilm.vue) and Remotion renders it to video (film/) from this one file.
  *
  * Two dots; from each, half of the oval runs round to the other. The n grows inside, its
- * clover opens a petal at a time, and the name is written beneath. Then the mark is pressed
- * into the paper: a light edge appears under every stroke, as on the house's embossed card.
+ * clover opens a petal at a time, and the name is written beneath. Then a sky-blue edge slides
+ * out from under every stroke.
  */
 import { CLOVER, GLYPHS } from '../brand/logo-paths'
 
 export const FPS = 60
-export const INK = '#1f2731'
-export const GROUND = '#a9cfec'
+export const INK = '#f5f6fa'
+export const GROUND = '#232150'
+/** The second colour that slides out from under every stroke at the end. */
+export const EDGE = '#8fc0ee'
 
 const T = {
   dots: [4, 26],
@@ -76,7 +78,7 @@ export function markAt(frame: number) {
 /** The pen lines that uncover the arch of the n and its curl (monogram space). */
 export const ARCH_PEN = 'M240 330C330 190 430 150 530 150C720 160 830 280 830 480L800 930'
 export const CURL_PEN = 'M640 230C540 330 520 590 345 610C300 610 275 590 250 560'
-/** How far the light sits from the ink once pressed, in logo units. */
+/** How far the edge sits from the ink, in logo units. */
 export const PRESS = { x: 3.4, y: 4.6 }
 
 /** Where the logo sits on a screen of W by H, in logo units per pixel and offset. */

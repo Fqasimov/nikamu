@@ -1,42 +1,33 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
+import Picture from '../components/Picture.vue'
+import { photo } from '../data/photos'
 import { travel, useReducedMotion, useScroll } from '../lib/view'
 
-/** What the house is, beside its own embossed card, which turns to face you as you scroll. */
-const TEXT =
-  'nika mu is Nigar’s house in Baku. Long, easy shapes in cloth that does the talking: velvet, lace, jacquard, sequins. From across the room you see the line. Up close you see everything else.'
-const words = TEXT.split(' ')
-
-const text = useTemplateRef<HTMLElement>('text')
-const lit = useTemplateRef<HTMLElement[]>('lit')
-const plaque = useTemplateRef<HTMLElement>('plaque')
-const card = useTemplateRef('card')
+/** What the house is: one sentence between two photographs that drift at their own pace. */
+const root = useTemplateRef<HTMLElement>('root')
+const left = useTemplateRef('left')
+const right = useTemplateRef('right')
 const reduce = useReducedMotion()
 
-// The statement comes up word by word as it is read down the page.
-useScroll(
-  text,
-  (r, vh) => (vh * 0.88 - r.top) / (r.height + vh * 0.36),
-  (p) => {
-    const n = words.length
-    lit.value!.forEach((w, i) => (w.style.opacity = reduce.value ? '1' : String(0.16 + 0.84 * Math.min(1, Math.max(0, (p * (n + 3) - i) / 3)))))
-  },
-)
-useScroll(plaque, travel.across, (p) => {
+useScroll(root, travel.across, (p) => {
   if (reduce.value) return
-  const t = (0.5 - p) * 2
-  card.value!.style.transform = `rotateY(${(-46 * t).toFixed(2)}deg) rotateX(${(14 * t).toFixed(2)}deg)`
+  left.value!.style.transform = `translate3d(0, ${(0.5 - p) * 26}%, 0)`
+  right.value!.style.transform = `translate3d(0, ${(0.5 - p) * -22}%, 0)`
 })
 </script>
 
 <template>
-  <section class="house" data-ground="fog" aria-label="The house">
-    <p ref="text" class="house__text">
-      <span class="sr-only">{{ TEXT }}</span>
-      <span aria-hidden="true"><template v-for="(w, i) in words" :key="i"><span ref="lit">{{ w }}</span>{{ ' ' }}</template></span>
-    </p>
-    <div ref="plaque" class="plaque">
-      <img ref="card" :src="'plaque.webp'" alt="The nika mu logo pressed into pale card, among embossed flowers" width="786" height="790" />
+  <section ref="root" class="house" aria-label="The house">
+    <div ref="left" class="house__left">
+      <Picture :photo="photo('film-street')" alt="The jacquard set worn on a stone street" sizes="(min-width: 900px) 22vw, 46vw" reveal />
+    </div>
+    <div class="house__text">
+      <p class="house__say">Long, easy shapes in cloth that does the talking.</p>
+      <p>nika mu is Nigar’s house in Baku. Velvet, lace, jacquard and sequins, cut simply. From across the room you see the line; up close you see everything else.</p>
+    </div>
+    <div ref="right" class="house__right">
+      <Picture :photo="photo('film-hands')" alt="A hand on the front of the jacquard jacket" sizes="(min-width: 900px) 18vw, 38vw" reveal />
     </div>
   </section>
 </template>

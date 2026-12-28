@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { src, srcSet, type Photo } from '../data/photos'
 
-/** A photograph. With `reveal` it opens from the oval of the logo the first time it is seen. */
+/** A photograph. With `reveal` it is unveiled from its foot upwards the first time it is seen. */
 defineProps<{ photo: Photo; alt: string; sizes: string; reveal?: boolean }>()
 </script>
 
